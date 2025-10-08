@@ -1,5 +1,6 @@
 const express = require("express");
 const mongoose = require("mongoose");
+const noteRoutes = require("./routes/NoteRoutes");
 require("dotenv").config();
 
 // TODO - Update your mongoDB Atals Url here to Connect to the database
@@ -10,6 +11,7 @@ const app = express();
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(noteRoutes);
 
 app.get("/", (req, res) => {
     res.send("<h1>Welcome to Note taking application - Week06 Exercise</h1>");
